@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quick Music Preview</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", sans-serif;
+    }
+    body {
+      width: 360px;
+      background: #111319;
+      color: #f1f5f9;
+      padding: 14px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #fff;
+    }
+    .shortcut-tag {
+      font-size: 11px;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .search-form {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #38bdf8;
+    }
+    .search-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: none;
+      background: #38bdf8;
+      color: #0b1120;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .search-btn:hover {
+      background: #7dd3fc;
+    }
+    .recognize-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .recognize-btn {
+      flex: 1;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.22));
+      color: #e0f2fe;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .recognize-btn:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(99, 102, 241, 0.34));
+      border-color: rgba(56, 189, 248, 0.7);
+    }
+    .recognize-btn.listening {
+      border-color: rgba(244, 63, 94, 0.65);
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      animation: recPulse 1.2s infinite ease-in-out;
+    }
+    @keyframes recPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(244, 63, 94, 0); }
+    }
+    .token-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+    }
+    .token-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .token-link {
+      color: #38bdf8;
+      font-size: 11px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .token-link:hover {
+      text-decoration: underline;
+    }
+    .token-input {
+      width: 100%;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #1e222d;
+      color: #f1f5f9;
+      font-size: 11.5px;
+      outline: none;
+    }
+    .token-input:focus {
+      border-color: #38bdf8;
+    }
+    .token-hint {
+      font-size: 10.5px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+    .preview-box {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .preview-box.visible {
+      display: block;
+    }
+    .track-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .track-cover {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+    .track-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .track-title {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-artist {
+      font-size: 11.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #94a3b8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .icon-btn.liked {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #4ade80;
+    }
+    .mini-play {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #38bdf8;
+      color: #0b1120;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-play:hover {
+      background: #7dd3fc;
+    }
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .plat-group {
+      display: flex;
+      align-items: stretch;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+    .plat-btn {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 8px;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .plat-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .plat-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .copy-icon-btn {
+      width: 26px;
+      border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+      color: #94a3b8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .copy-icon-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+    .copy-icon-btn.copied {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+    }
+    .copy-icon-btn:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .tab-btn {
+      height: 30px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+
+    /* Liked list */
+    .liked-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: #64748b;
+    }
+    .toolbar-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .text-btn {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .text-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .text-btn.danger:hover {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+    .liked-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .liked-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .liked-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+    }
+    .liked-card {
+      padding: 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .liked-card.playing {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .liked-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .liked-cover {
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+    .liked-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .liked-links {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+    .link-pill.primary {
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .link-pill.disabled {
+      opacity: 0.32;
+    }
+    .mini-link {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 3px 6px;
+      font-size: 10.5px;
+      cursor: pointer;
+    }
+    .mini-link:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .mini-link:disabled {
+      cursor: not-allowed;
+    }
+    .link-pill.primary .mini-link {
+      color: #7dd3fc;
+    }
+    .mini-copy-btn {
+      width: 22px;
+      border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+      color: #94a3b8;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mini-copy-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+    }
+    .mini-copy-btn.copied {
+      background: rgba(34, 197, 94, 0.22);
+      color: #4ade80;
+    }
+    .mini-copy-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .source-tag {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-size: 10px;
+      font-weight: 500;
+      vertical-align: middle;
+    }
+    .source-tag.deezer {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+    }
+    .remove-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+    .remove-btn:hover {
+      color: #fca5a5;
+    }
+    .empty-liked {
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+      padding: 22px 10px;
+      line-height: 1.6;
+    }
+
+    /* Settings */
+    .setting-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+    }
+    .setting-item select {
+      background: #1e222d;
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 12px;
+      outline: none;
+    }
+    .setting-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .status-msg {
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+      padding: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">♪</div>
+      <span>Quick Music Preview</span>
+    </div>
+    <span class="shortcut-tag">⌥Q / Alt+Q</span>
+  </div>
+
+  <form class="search-form" id="popup-search-form">
+    <input class="search-input" id="popup-search-input" type="text" placeholder="输入歌名 + 歌手直接试听…" />
+    <button class="search-btn" type="submit">试听</button>
+  </form>
+
+  <div class="recognize-bar">
+    <button class="recognize-btn" id="recognize-btn" type="button">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      <span id="recognize-label">听音识曲（识别当前标签页音频）</span>
+    </button>
+  </div>
+
+  <div class="preview-box" id="preview-box"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-liked">👍 已点赞试听 (<span id="liked-count">0</span>)</button>
+    <button class="tab-btn" id="tab-settings">⚙ 偏好设置</button>
+  </div>
+
+  <div class="panel active" id="panel-liked">
+    <div class="liked-toolbar">
+      <span>点赞保存的试听链接</span>
+      <div class="toolbar-actions">
+        <button class="text-btn" id="copy-all-btn">复制全部</button>
+        <button class="text-btn danger" id="clear-all-btn">清空</button>
+      </div>
+    </div>
+    <div class="liked-list" id="liked-list"></div>
+  </div>
+
+  <div class="panel" id="panel-settings">
+    <div class="setting-list">
+      <label class="setting-item">
+        <span>划词时显示悬浮试听按钮</span>
+        <input type="checkbox" id="opt-trigger" />
+      </label>
+      <label class="setting-item">
+        <span>打开卡片自动播放第一首</span>
+        <input type="checkbox" id="opt-autoplay" />
+      </label>
+      <div class="setting-item">
+        <span>曲库区域偏好</span>
+        <select id="opt-region">
+          <option value="auto">自动识别中/日/英</option>
+          <option value="CN">中国区 (CN)</option>
+          <option value="US">美区 (US)</option>
+          <option value="JP">日区 (JP)</option>
+        </select>
+      </div>
+      <div class="token-box">
+        <div class="token-header">
+          <span>听音识曲 AudD Token</span>
+          <a class="token-link" id="audd-link" href="#">获取免费 Token ↗</a>
+        </div>
+        <input class="token-input" id="opt-audd-token" type="password" placeholder="留空默认使用 test 试用（每日限次）" />
+        <div class="token-hint">留空可直接试用；如需高频识曲可在 dashboard.audd.io 免费领取 300 次额度并填入。</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
