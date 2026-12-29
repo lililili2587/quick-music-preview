@@ -11,10 +11,92 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "PingFang SC", sans-serif;
     }
     body {
-      width: 360px;
+      width: 480px;
       background: #111319;
       color: #f1f5f9;
-      padding: 14px;
+      padding: 14px 16px;
+    }
+    body.full-view {
+      width: 100%;
+      max-width: 1380px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 22px 26px 36px;
+    }
+    .workbench {
+      display: block;
+    }
+    body.full-view .workbench {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    body.full-view .wb-left {
+      position: sticky;
+      top: 20px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lang-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.58);
+      color: #fff;
+    }
+    .wf-preview-slot {
+      margin-top: 8px;
+    }
+    .wf-card-slot {
+      margin-top: 6px;
+    }
+    .expand-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 146px;
+      height: 28px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #e0f2fe;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.34));
+      border: 1px solid rgba(56, 189, 248, 0.62);
+      padding: 0 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.22);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .expand-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.42), rgba(99, 102, 241, 0.48));
+      border-color: #7dd3fc;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+    body.full-view .expand-btn {
+      display: none;
     }
     .header {
       display: flex;
@@ -51,7 +133,7 @@
     .search-form {
       display: flex;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .search-input {
       flex: 1;
@@ -85,11 +167,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .recognize-btn {
       flex: 1;
-      height: 36px;
+      height: 35px;
       border-radius: 10px;
       border: 1px solid rgba(99, 102, 241, 0.45);
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.22));
@@ -161,12 +243,30 @@
       line-height: 1.4;
     }
     .preview-box {
+      position: relative;
       display: none;
       margin-bottom: 12px;
       padding: 10px;
       border-radius: 11px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .preview-dismiss {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+    .preview-dismiss:hover {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
     }
     .preview-box.visible {
       display: block;
@@ -244,11 +344,157 @@
     .mini-play:hover {
       background: #7dd3fc;
     }
+
+    /* Feature #5: Live DJ Pitch & Skip Bar */
+    .pitch-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .pitch-mini-btn {
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .pitch-mini-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    .pitch-mini-btn:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+    .pitch-mini-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+    }
+    .pitch-slider {
+      flex: 1;
+      min-width: 64px;
+      height: 4px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .pitch-readout {
+      font-size: 10px;
+      font-weight: 700;
+      color: #7dd3fc;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 42px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .pitch-tp-row {
+      margin-top: 5px;
+      gap: 6px;
+    }
+    .pitch-tp-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pitch-tp-readout {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+    .pitch-tp-readout.shifted {
+      color: #6ee7b7;
+    }
+
+    /* Feature #4: Interactive Camelot Wheel Card */
+    .wheel-card {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    body.full-view .wb-wheel-only {
+      display: block;
+    }
+    .popup-wheel-box {
+      display: none;
+      margin-bottom: 8px;
+      padding: 9px 10px 10px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .popup-wheel-box.visible {
+      display: block;
+    }
+    body.full-view .popup-only-wheel {
+      display: none !important;
+    }
+    .wheel-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .wheel-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .wheel-card-sub {
+      font-size: 10.5px;
+      color: #94a3b8;
+    }
+    .wheel-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 10px;
+      color: #94a3b8;
+    }
+    .wheel-legend-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+
     .platforms {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 9px;
     }
     .plat-group {
       display: flex;
@@ -272,6 +518,9 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .plat-btn:hover:not(:disabled) {
       background: rgba(255, 255, 255, 0.1);
@@ -279,6 +528,12 @@
     .plat-btn:disabled {
       opacity: 0.3;
       cursor: not-allowed;
+    }
+    .plat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
     .copy-icon-btn {
       width: 26px;
@@ -307,11 +562,11 @@
       pointer-events: none;
     }
 
-    /* Tabs */
+    /* Tabs (4-tab layout) */
     .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       margin-bottom: 10px;
       padding: 3px;
       border-radius: 10px;
@@ -320,18 +575,35 @@
     }
     .tab-btn {
       height: 30px;
+      padding: 0 3px;
       border: none;
       border-radius: 7px;
       background: transparent;
       color: #94a3b8;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
       transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: #e2e8f0;
     }
     .tab-btn.active {
       background: rgba(56, 189, 248, 0.18);
       color: #7dd3fc;
+    }
+    .tab-badge {
+      padding: 0 5px;
+      border-radius: 99px;
+      background: rgba(56, 189, 248, 0.24);
+      color: #bae6fd;
+      font-size: 10px;
+      font-weight: 700;
     }
     .panel {
       display: none;
@@ -340,18 +612,644 @@
       display: block;
     }
 
+    /* Feature #1: Multi-Crate Bar */
+    .crate-bar-wrap {
+      margin-bottom: 7px;
+    }
+    .crate-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: thin;
+    }
+    .crate-bar::-webkit-scrollbar {
+      height: 3px;
+    }
+    .crate-bar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 3px;
+    }
+    .crate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .crate-pill:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .crate-pill.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #e0f2fe;
+    }
+    .crate-pill.new-btn {
+      border-style: dashed;
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.07);
+    }
+    .crate-pill.new-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: #fff;
+    }
+    .crate-count {
+      font-size: 10px;
+      opacity: 0.78;
+    }
+    .crate-manage-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 5px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 11px;
+      color: #bae6fd;
+    }
+    .crate-manage-bar.visible {
+      display: flex;
+    }
+    .crate-editor-row {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .crate-editor-row.visible {
+      display: flex;
+    }
+    .crate-editor-input {
+      flex: 1;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: #1a1f2b;
+      color: #f8fafc;
+      font-size: 11.5px;
+      outline: none;
+    }
+
     /* Liked list */
     .liked-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 6px;
       font-size: 11px;
       color: #64748b;
     }
+    .sort-and-cols-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .sort-bar {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 3px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .col-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+    .col-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .col-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+    .col-btn.active {
+      background: rgba(56, 189, 248, 0.24);
+      color: #7dd3fc;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.5);
+    }
+
+    /* DJ Auto-Mix Crossfade Console */
+    .automix-bar {
+      margin-bottom: 8px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(30, 41, 59, 0.55));
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .automix-bar.active {
+      border-color: rgba(56, 189, 248, 0.58);
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.15);
+    }
+    .automix-bar.crossfading {
+      border-color: rgba(16, 185, 129, 0.72);
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.22);
+    }
+    .automix-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .automix-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.32));
+      color: #e0f2fe;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .automix-play-btn:hover {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.44), rgba(99, 102, 241, 0.48));
+      color: #fff;
+    }
+    .automix-play-btn.active {
+      border-color: rgba(16, 185, 129, 0.7);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(56, 189, 248, 0.3));
+      color: #ecfdf5;
+    }
+    .automix-opts {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .automix-select {
+      height: 23px;
+      padding: 0 5px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #141925;
+      color: #cbd5e1;
+      font-size: 10.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .automix-toggle-pill {
+      height: 23px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .automix-toggle-pill.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+    .automix-deck-panel {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .automix-bar.active .automix-deck-panel {
+      display: flex;
+    }
+    .automix-decks-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+    .automix-deck-box {
+      min-width: 0;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+    .automix-deck-box.deck-b {
+      border-color: rgba(16, 185, 129, 0.24);
+    }
+    .automix-bar.crossfading .automix-deck-box.deck-b {
+      border-color: rgba(16, 185, 129, 0.72);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .automix-deck-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .automix-deck-box.deck-b .automix-deck-tag {
+      color: #6ee7b7;
+    }
+    .automix-deck-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .automix-xfader-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      width: 58px;
+    }
+    .automix-xfader-track {
+      position: relative;
+      width: 54px;
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.45), rgba(16, 185, 129, 0.45));
+    }
+    .automix-xfader-knob {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 10px;
+      height: 12px;
+      border-radius: 3px;
+      background: #f8fafc;
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.8);
+      transform: translate(-50%, -50%);
+      transition: left 0.12s linear;
+    }
+    .automix-xfader-pct {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+    .automix-bar.crossfading .automix-xfader-pct {
+      color: #6ee7b7;
+    }
+    .automix-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .automix-phase-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #bae6fd;
+    }
+    .automix-bar.crossfading .automix-phase-badge {
+      color: #6ee7b7;
+    }
+    .automix-transport {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .automix-ctrl-btn {
+      height: 23px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .automix-ctrl-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #fff;
+    }
+    .automix-ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .automix-ctrl-btn.mix-now {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.18);
+      color: #a7f3d0;
+    }
+    .automix-ctrl-btn.mix-now:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.36);
+      color: #fff;
+    }
+    .automix-ctrl-btn.stop-btn:hover {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+    }
+    .hear-mix-btn {
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: auto;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .hear-mix-btn:hover {
+      background: rgba(16, 185, 129, 0.34);
+      color: #fff;
+    }
+    .liked-card.automix-deck-b {
+      border-color: rgba(16, 185, 129, 0.78);
+      background: rgba(16, 185, 129, 0.1);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.26);
+    }
+    .sort-pill {
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 4px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .sort-pill:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+    }
+    .sort-pill.active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+    }
+    .sort-pill.smart.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(16, 185, 129, 0.26));
+      color: #a7f3d0;
+    }
+    .set-order-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      font-size: 10.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .match-banner {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .match-banner.visible {
+      display: flex;
+    }
+    .match-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .match-banner-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e0f2fe;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+    .match-banner-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .match-chip-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.55);
+      color: #cbd5e1;
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .match-chip-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    .match-chip-btn.active {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #fff;
+    }
+    .match-wheel-guide {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 10px;
+      color: #bae6fd;
+    }
+    .wheel-tag {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .wheel-tag strong {
+      color: #fff;
+    }
+
+    /* Export Panel + Feature #2 Local Library Matcher */
+    .export-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+    .export-panel.visible {
+      display: flex;
+    }
+    .export-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #a7f3d0;
+    }
+    .local-lib-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 9px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .local-lib-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+    .local-lib-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .local-pick-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .local-pick-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #fff;
+    }
+    .local-path-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .local-path-label {
+      font-size: 10.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .local-path-input {
+      flex: 1;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #131722;
+      color: #f1f5f9;
+      font-size: 11px;
+      outline: none;
+    }
+    .local-path-input:focus {
+      border-color: #38bdf8;
+    }
+    .local-match-status {
+      font-size: 10.5px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+    .local-match-status.matched {
+      color: #6ee7b7;
+    }
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    body.full-view .export-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .export-btn {
+      padding: 6px 4px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.6);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .export-btn:hover {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.6);
+      color: #fff;
+    }
+
     .toolbar-actions {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
     }
     .text-btn {
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -366,23 +1264,115 @@
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
     }
+    .text-btn.active {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #e0f2fe;
+    }
+    .text-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+    }
     .text-btn.danger:hover {
       background: rgba(239, 68, 68, 0.2);
       color: #fca5a5;
       border-color: rgba(239, 68, 68, 0.4);
     }
     .liked-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 8px;
-      max-height: 290px;
+      max-height: 410px;
       overflow-y: auto;
       padding-right: 2px;
+      align-items: start;
     }
-    .liked-list::-webkit-scrollbar {
+    .liked-list.cols-1 {
+      grid-template-columns: 1fr;
+    }
+    .liked-list.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .liked-list.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    body.full-view .liked-list {
+      gap: 10px;
+      max-height: none;
+      overflow-y: visible;
+      padding-right: 0;
+    }
+    body.full-view .liked-list.cols-2 {
+      gap: 10px;
+    }
+    body.full-view .liked-list.cols-3 {
+      gap: 9px;
+    }
+    .liked-list .empty-liked,
+    .scanner-list .empty-liked {
+      grid-column: 1 / -1;
+    }
+    .liked-list.cols-2 .liked-card,
+    .liked-list.cols-3 .liked-card {
+      min-width: 0;
+      padding: 7px;
+    }
+    .liked-list.cols-2 .liked-cover {
+      width: 30px;
+      height: 30px;
+    }
+    .liked-list.cols-3 .liked-cover {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+    }
+    .liked-list.cols-3 .liked-top {
+      gap: 5px;
+    }
+    .liked-list.cols-3 .track-title {
+      font-size: 11.5px;
+    }
+    .liked-list.cols-3 .track-artist {
+      font-size: 10.5px;
+    }
+    .liked-list.cols-3 .mini-play {
+      width: 24px;
+      height: 24px;
+      font-size: 9.5px;
+    }
+    .liked-list.cols-3 .dj-pill {
+      font-size: 9.5px;
+      padding: 1px 4px;
+    }
+    .liked-list.cols-3 .energy-meter {
+      padding: 1px 3px;
+    }
+    .liked-list.cols-3 .energy-seg {
+      width: 9px;
+      height: 12px;
+      font-size: 7.5px;
+    }
+    .liked-list.cols-3 .mini-link {
+      padding: 2px 4px;
+      font-size: 9.5px;
+    }
+    .liked-list.cols-3 .mini-copy-btn {
+      width: 18px;
+    }
+    body:not(.full-view) .liked-list.cols-2 .source-tag,
+    body:not(.full-view) .liked-list.cols-3 .source-tag,
+    body:not(.full-view) .liked-list.cols-3 .liked-cover {
+      display: none;
+    }
+    .liked-list::-webkit-scrollbar,
+    .scanner-list::-webkit-scrollbar {
       width: 4px;
     }
-    .liked-list::-webkit-scrollbar-thumb {
+    .liked-list::-webkit-scrollbar-thumb,
+    .scanner-list::-webkit-scrollbar-thumb {
       background: rgba(255, 255, 255, 0.18);
       border-radius: 4px;
     }
@@ -391,10 +1381,31 @@
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
     .liked-card.playing {
       border-color: rgba(56, 189, 248, 0.45);
       background: rgba(56, 189, 248, 0.08);
+    }
+    .liked-card.ref-selected {
+      border-color: rgba(56, 189, 248, 0.8);
+      background: rgba(56, 189, 248, 0.13);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+    .liked-card.match-perfect {
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+    .liked-card.match-harmonic {
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+    .liked-card.match-boost {
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .liked-card.clash-dim {
+      opacity: 0.46;
+    }
+    .liked-card.clash-dim:hover {
+      opacity: 0.88;
     }
     .liked-top {
       display: flex;
@@ -409,13 +1420,182 @@
       background: rgba(255, 255, 255, 0.08);
       flex-shrink: 0;
     }
+
+    /* Feature #1: Track Card DJ Metadata Editor Row */
+    .crate-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .energy-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .energy-icon {
+      font-size: 9.5px;
+      color: #f59e0b;
+      margin-right: 1px;
+    }
+    .energy-seg {
+      width: 11px;
+      height: 14px;
+      border: none;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #64748b;
+      font-size: 8.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .energy-seg:hover {
+      background: rgba(245, 158, 11, 0.35);
+      color: #fef3c7;
+    }
+    .energy-seg.on {
+      background: linear-gradient(180deg, #fbbf24, #f59e0b);
+      color: #111319;
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #c7d2fe;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tag-chip:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+    .meta-toggle-btn {
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px dashed rgba(148, 163, 184, 0.32);
+      background: transparent;
+      color: #94a3b8;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .meta-toggle-btn:hover,
+    .meta-toggle-btn.active {
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+    }
+    .note-preview-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      max-width: 160px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #94a3b8;
+      font-size: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .note-preview-chip:hover {
+      color: #e2e8f0;
+    }
+    .meta-drawer {
+      margin-top: 7px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .meta-drawer-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .preset-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .preset-tag-btn {
+      padding: 2px 7px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .preset-tag-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .preset-tag-btn.active {
+      background: rgba(99, 102, 241, 0.32);
+      border-color: rgba(129, 140, 248, 0.7);
+      color: #e0e7ff;
+    }
+    .crate-assign-btn {
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .crate-assign-btn.active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.6);
+      color: #a7f3d0;
+    }
+    .meta-inline-row {
+      display: flex;
+      gap: 5px;
+    }
+    .meta-inline-input {
+      flex: 1;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #141925;
+      color: #f1f5f9;
+      font-size: 10.5px;
+      outline: none;
+    }
+    .meta-inline-input:focus {
+      border-color: #38bdf8;
+    }
+
     .liked-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-top: 8px;
-      padding-top: 7px;
+      margin-top: 7px;
+      padding-top: 6px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
     .liked-links {
@@ -495,6 +1675,270 @@
       background: rgba(168, 85, 247, 0.18);
       color: #d8b4fe;
     }
+    .dj-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .dj-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .dj-pill.bpm {
+      background: rgba(129, 140, 248, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      color: #c7d2fe;
+    }
+    .dj-pill.key {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+    }
+    .dj-pill.local-hit {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      color: #86efac;
+      font-size: 10px;
+    }
+    .dj-pill.loading {
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .dj-pill.energy-auto {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      color: #fcd34d;
+    }
+    .dj-pill.style-auto {
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      color: #e9d5ff;
+      font-weight: 500;
+    }
+    /* Batch Crate Selection Bar */
+    .batch-bar {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .batch-bar.visible {
+      display: flex;
+    }
+    .batch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .batch-count-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+    .batch-select-input {
+      flex: 1;
+      min-width: 120px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #141925;
+      color: #f1f5f9;
+      font-size: 11px;
+      outline: none;
+    }
+    .batch-select-input:focus {
+      border-color: #38bdf8;
+    }
+    .batch-checkbox {
+      width: 16px;
+      height: 16px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .liked-card.batch-selected {
+      border-color: rgba(56, 189, 248, 0.85);
+      background: rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+    .batch-status-toast {
+      font-size: 11px;
+      color: #86efac;
+      font-weight: 500;
+    }
+    .undo-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(234, 88, 12, 0.14));
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fef3c7;
+      font-size: 11.5px;
+    }
+    .undo-banner.visible {
+      display: flex;
+    }
+    .undo-banner-msg {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.35;
+    }
+    .undo-restore-btn {
+      border: 1px solid rgba(251, 191, 36, 0.75);
+      background: rgba(245, 158, 11, 0.28);
+      color: #fff;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+    .undo-restore-btn:hover {
+      background: rgba(245, 158, 11, 0.48);
+    }
+    .batch-transfer-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+    .batch-transfer-opt input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .dj-pill.clickable {
+      cursor: pointer;
+    }
+    .dj-pill.clickable:hover {
+      filter: brightness(1.18);
+    }
+    .match-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .match-trigger-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #fff;
+    }
+    .match-trigger-btn.active {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #0b1120;
+    }
+    .analyze-mini-btn {
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+      color: #94a3b8;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .analyze-mini-btn:hover {
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+    .match-rel-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+    .rel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .rel-badge.ref {
+      background: rgba(56, 189, 248, 0.24);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+    }
+    .rel-badge.perfect {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.48);
+    }
+    .rel-badge.harmonic {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+    .rel-badge.boost {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+    .rel-badge.clash {
+      background: rgba(148, 163, 184, 0.12);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-weight: 500;
+    }
+    .bpm-rel {
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .bpm-rel.exact {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+    .bpm-rel.good {
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+    }
+    .bpm-rel.halfdouble {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+    }
+    .bpm-rel.wide {
+      background: rgba(148, 163, 184, 0.1);
+      color: #94a3b8;
+      font-weight: 500;
+    }
     .remove-btn {
       border: none;
       background: transparent;
@@ -515,7 +1959,234 @@
       line-height: 1.6;
     }
 
-    /* Settings */
+    /* Feature #3: Tracklist Scanner Panel */
+    .scanner-actions {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .scanner-primary-btn {
+      flex: 1;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.22));
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .scanner-primary-btn:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(99, 102, 241, 0.34));
+      color: #fff;
+    }
+    .scanner-secondary-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .scanner-secondary-btn:hover,
+    .scanner-secondary-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+    }
+    .scanner-paste-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding: 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .scanner-paste-box.visible {
+      display: flex;
+    }
+    .scanner-textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 7px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #141925;
+      color: #f1f5f9;
+      font-size: 11.5px;
+      resize: vertical;
+      outline: none;
+      line-height: 1.45;
+    }
+    .scanner-textarea:focus {
+      border-color: #38bdf8;
+    }
+    .scanner-paste-hint {
+      display: none;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #94a3b8;
+      padding: 2px 2px 0;
+    }
+    .scanner-paste-hint.visible {
+      display: block;
+    }
+    .scanner-paste-hint.success {
+      color: #6ee7b7;
+    }
+    .scanner-paste-hint.warn {
+      color: #fbbf24;
+    }
+    .scanner-paste-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .scanner-paste-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scanner-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .scanner-status-bar.visible {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .scanner-batch-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      background: rgba(16, 185, 129, 0.18);
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .scanner-batch-btn:hover {
+      background: rgba(16, 185, 129, 0.3);
+      color: #fff;
+    }
+    .scanner-batch-btn.running {
+      border-color: rgba(244, 63, 94, 0.55);
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+    }
+    .scanner-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 2px;
+      align-items: start;
+    }
+    .scanner-list.cols-1 {
+      grid-template-columns: 1fr;
+    }
+    .scanner-list.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .scanner-list.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    body.full-view .scanner-list {
+      max-height: none;
+      overflow-y: visible;
+      gap: 9px;
+    }
+    .scanner-list.cols-2 .scanner-item,
+    .scanner-list.cols-3 .scanner-item {
+      min-width: 0;
+      padding: 7px;
+    }
+    .scanner-list.cols-3 .scanner-item-title {
+      font-size: 11px;
+    }
+    .scanner-list.cols-3 .scanner-item-sub {
+      font-size: 9.5px;
+    }
+    .scanner-list.cols-3 .mini-play,
+    .scanner-list.cols-3 .icon-btn {
+      width: 24px;
+      height: 24px;
+    }
+    body:not(.full-view) .scanner-list.cols-3 .scanner-ts {
+      display: none;
+    }
+    .scanner-item {
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .scanner-item.playing {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .scanner-item-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .scanner-ts {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      font-size: 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .scanner-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .scanner-item-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .scanner-item-sub {
+      font-size: 10.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .scanner-item-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Settings & Feature #6 Platform Picker */
     .setting-list {
       display: flex;
       flex-direction: column;
@@ -546,6 +2217,49 @@
       accent-color: #38bdf8;
       cursor: pointer;
     }
+    .platform-settings-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+    }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .platform-opt {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      color: #e2e8f0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .platform-opt:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .platform-opt input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .platform-opt-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
     .status-msg {
       font-size: 12px;
       color: #94a3b8;
@@ -560,69 +2274,356 @@
       <div class="brand-icon">♪</div>
       <span>Quick Music Preview</span>
     </div>
-    <span class="shortcut-tag">⌥Q / Alt+Q</span>
-  </div>
-
-  <form class="search-form" id="popup-search-form">
-    <input class="search-input" id="popup-search-input" type="text" placeholder="输入歌名 + 歌手直接试听…" />
-    <button class="search-btn" type="submit">试听</button>
-  </form>
-
-  <div class="recognize-bar">
-    <button class="recognize-btn" id="recognize-btn" type="button">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-      <span id="recognize-label">听音识曲（识别当前标签页音频）</span>
-    </button>
-  </div>
-
-  <div class="preview-box" id="preview-box"></div>
-
-  <div class="tabs">
-    <button class="tab-btn active" id="tab-liked">👍 已点赞试听 (<span id="liked-count">0</span>)</button>
-    <button class="tab-btn" id="tab-settings">⚙ 偏好设置</button>
-  </div>
-
-  <div class="panel active" id="panel-liked">
-    <div class="liked-toolbar">
-      <span>点赞保存的试听链接</span>
-      <div class="toolbar-actions">
-        <button class="text-btn" id="copy-all-btn">复制全部</button>
-        <button class="text-btn danger" id="clear-all-btn">清空</button>
-      </div>
+    <div class="header-right">
+      <button class="lang-toggle-btn" id="lang-toggle-btn" type="button" data-i18n-title="langToggleTitle" title="Switch to English">
+        <span>🌐</span>
+        <span id="lang-toggle-label" data-i18n="langToggle">EN</span>
+      </button>
+      <button class="expand-btn" id="expand-view-btn" type="button" data-i18n-title="openWorkbenchTitle" title="在新标签页打开大尺寸 DJ 排歌工作台">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span data-i18n="openWorkbench">打开 DJ 大窗口</span>
+      </button>
+      <span class="shortcut-tag">⌥Q / Alt+Q</span>
     </div>
-    <div class="liked-list" id="liked-list"></div>
   </div>
 
-  <div class="panel" id="panel-settings">
-    <div class="setting-list">
-      <label class="setting-item">
-        <span>划词时显示悬浮试听按钮</span>
-        <input type="checkbox" id="opt-trigger" />
-      </label>
-      <label class="setting-item">
-        <span>打开卡片自动播放第一首</span>
-        <input type="checkbox" id="opt-autoplay" />
-      </label>
-      <div class="setting-item">
-        <span>曲库区域偏好</span>
-        <select id="opt-region">
-          <option value="auto">自动识别中/日/英</option>
-          <option value="CN">中国区 (CN)</option>
-          <option value="US">美区 (US)</option>
-          <option value="JP">日区 (JP)</option>
-        </select>
+  <div class="workbench">
+    <div class="wb-left">
+      <form class="search-form" id="popup-search-form">
+        <input class="search-input" id="popup-search-input" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="输入歌名 + 歌手直接试听…" />
+        <button class="search-btn" type="submit" data-i18n="previewBtn">试听</button>
+      </form>
+
+      <div class="recognize-bar">
+        <button class="recognize-btn" id="recognize-btn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span id="recognize-label" data-i18n="recognizeBtn">听音识曲（识别当前标签页音频）</span>
+        </button>
       </div>
-      <div class="token-box">
-        <div class="token-header">
-          <span>听音识曲 AudD Token</span>
-          <a class="token-link" id="audd-link" href="#">获取免费 Token ↗</a>
+
+      <div class="preview-box" id="preview-box"></div>
+
+      <!-- Feature #4: Always-on Camelot Wheel in ?full=1 Workbench -->
+      <div class="wheel-card wb-wheel-only" id="wb-wheel-card">
+        <div class="wheel-card-header">
+          <div>
+            <div class="wheel-card-title">🎡 <span data-i18n="wheelTitle">Camelot 调性轮盘</span></div>
+            <div class="wheel-card-sub" id="wb-wheel-status" data-i18n="wheelSub">点击任意调性扇区筛选当前歌单</div>
+          </div>
+          <button class="match-chip-btn" id="wb-wheel-clear-btn" style="display:none;" type="button" data-i18n="clearFilter">清除筛选</button>
         </div>
-        <input class="token-input" id="opt-audd-token" type="password" placeholder="留空默认使用 test 试用（每日限次）" />
-        <div class="token-hint">留空可直接试用；如需高频识曲可在 dashboard.audd.io 免费领取 300 次额度并填入。</div>
+        <div id="wb-wheel-container"></div>
+        <div class="wheel-legend">
+          <span><span class="wheel-legend-dot" style="background:#34d399;"></span><span data-i18n="wheelLegendPerfect">同调/大小调</span></span>
+          <span><span class="wheel-legend-dot" style="background:#38bdf8;"></span><span data-i18n="wheelLegendSmooth">平滑 ±1</span></span>
+          <span><span class="wheel-legend-dot" style="background:#f59e0b;"></span><span data-i18n="wheelLegendBoost">提能 +2 / 斜切</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wb-right">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-liked" type="button">👍 <span data-i18n="tabLibrary">歌单库</span> (<span id="liked-count">0</span>)</button>
+        <button class="tab-btn" id="tab-scanner" type="button">📋 <span data-i18n="tabScanner">扫描</span> <span class="tab-badge" id="scanner-count-badge" style="display:none;">0</span></button>
+        <button class="tab-btn" id="tab-transposer" type="button">🎹 <span data-i18n="tabTransposer">转调台</span></button>
+        <button class="tab-btn" id="tab-settings" type="button">⚙ <span data-i18n="tabSettings">设置</span></button>
+      </div>
+
+      <!-- Panel 1: Multi-Crate Library + Wheel + Sort + Export -->
+      <div class="panel active" id="panel-liked">
+        <div class="crate-bar-wrap" id="crate-bar-wrap">
+          <div class="crate-bar" id="crate-bar"></div>
+          <div class="crate-manage-bar" id="crate-manage-bar">
+            <span id="crate-active-name">当前歌单</span>
+            <div class="toolbar-actions">
+              <button class="match-chip-btn" id="rename-crate-btn" type="button">✎ <span data-i18n="renameCrate">重命名</span></button>
+              <button class="match-chip-btn" id="delete-crate-btn" type="button" style="color:#fda4af;">🗑 <span data-i18n="deleteCrate">删除歌单</span></button>
+            </div>
+          </div>
+          <div class="crate-editor-row" id="crate-editor-row">
+            <input class="crate-editor-input" id="crate-editor-input" type="text" data-i18n-placeholder="crateEditorPlaceholder" placeholder="输入歌单名称，如 Deep House Warmup…" maxlength="32" />
+            <button class="match-chip-btn active" id="crate-editor-save" type="button" data-i18n="save">保存</button>
+            <button class="match-chip-btn" id="crate-editor-cancel" type="button" data-i18n="cancel">取消</button>
+          </div>
+        </div>
+
+        <div class="liked-toolbar">
+          <span id="crate-toolbar-label" data-i18n="crateToolbarLabel">快速排序 / 排歌</span>
+          <div class="toolbar-actions">
+            <button class="text-btn" id="batch-select-toggle-btn" type="button" title="批量勾选用歌曲，一键导入新歌单或已有歌单">☑ 批量导歌单</button>
+            <button class="text-btn popup-only-wheel" id="wheel-toggle-btn" type="button" title="展开/收起交互式 Camelot 调性轮盘">🎡 轮盘</button>
+            <button class="text-btn" id="backfill-dj-btn" type="button" style="display:none;" data-i18n="backfillBtn" title="为缺少 BPM/调性/波形/能量/标签的收藏曲目自动分析">分析缺失</button>
+            <button class="text-btn" id="export-toggle-btn" type="button" data-i18n="exportBtn" title="本机目录匹配与导出（CSV / Rekordbox XML / M3U8 / 文本）">导出</button>
+            <button class="text-btn" id="copy-all-btn" type="button" data-i18n="copyLinksBtn">复制链接</button>
+            <button class="text-btn danger" id="clear-all-btn" type="button" data-i18n="clearAll">清空歌单</button>
+          </div>
+        </div>
+
+        <!-- Persistent Undo / Restore Banner (防误操作还原) -->
+        <div class="undo-banner" id="undo-banner">
+          <span class="undo-banner-msg" id="undo-banner-msg"></span>
+          <div class="toolbar-actions">
+            <button class="undo-restore-btn" id="undo-restore-btn" type="button">↩ <span data-i18n="undoRestore">撤销还原</span></button>
+            <button class="match-chip-btn" id="undo-dismiss-btn" type="button" data-i18n-title="close" title="关闭">×</button>
+          </div>
+        </div>
+
+        <!-- Batch Select & Import to New / Existing Crate Bar -->
+        <div class="batch-bar" id="batch-action-bar">
+          <div class="batch-row">
+            <span class="batch-count-label" id="batch-selected-count">已选 0 首</span>
+            <div class="toolbar-actions">
+              <button class="match-chip-btn" id="batch-select-all-btn" type="button" data-i18n="selectAll">全选当前</button>
+              <button class="match-chip-btn" id="batch-invert-btn" type="button" data-i18n="invertSelect">反选</button>
+              <button class="match-chip-btn" id="batch-exit-btn" type="button" data-i18n="done">完成</button>
+            </div>
+          </div>
+          <div class="batch-row">
+            <input class="batch-select-input" id="batch-new-crate-input" type="text" data-i18n-placeholder="newCratePlaceholder" placeholder="输入新歌单名，一键导入已选歌曲…" maxlength="32" />
+            <button class="match-chip-btn active" id="batch-create-import-btn" type="button">✨ <span data-i18n="importNewCrate">导入新歌单</span></button>
+          </div>
+          <div class="batch-row" id="batch-remove-source-wrap">
+            <label class="batch-transfer-opt"><input type="checkbox" id="batch-remove-source-chk" checked /> <span id="batch-remove-source-label">同时从「默认收藏」移出（方便歌单间转移）</span></label>
+          </div>
+          <div class="batch-row">
+            <select class="batch-select-input" id="batch-target-crate-select"></select>
+            <button class="match-chip-btn" id="batch-copy-to-crate-btn" type="button" data-i18n="addToCrate">+ 加入歌单</button>
+            <button class="match-chip-btn active" id="batch-move-to-crate-btn" type="button" data-i18n="moveToCrate">→ 移入歌单</button>
+          </div>
+          <div class="batch-row">
+            <button class="match-chip-btn" id="batch-remove-default-btn" type="button">🧹 <span data-i18n="removeFromDefault">统一从「默认收藏」移出</span></button>
+          </div>
+          <div class="batch-status-toast" id="batch-status-toast" style="display:none;"></div>
+        </div>
+
+        <!-- Feature #4: Expandable Camelot Wheel in compact 480px popup -->
+        <div class="popup-wheel-box popup-only-wheel" id="popup-wheel-box">
+          <div class="wheel-card-header">
+            <div>
+              <div class="wheel-card-title">🎡 <span data-i18n="wheelTitle">Camelot 调性轮盘</span></div>
+              <div class="wheel-card-sub" id="popup-wheel-status" data-i18n="wheelSub">点击任意调性扇区筛选当前歌单</div>
+            </div>
+            <button class="match-chip-btn" id="popup-wheel-clear-btn" style="display:none;" type="button" data-i18n="clearFilter">清除筛选</button>
+          </div>
+          <div id="popup-wheel-container"></div>
+          <div class="wheel-legend">
+            <span><span class="wheel-legend-dot" style="background:#34d399;"></span><span data-i18n="wheelLegendPerfect">同调/大小调</span></span>
+            <span><span class="wheel-legend-dot" style="background:#38bdf8;"></span><span data-i18n="wheelLegendSmooth">平滑 ±1</span></span>
+            <span><span class="wheel-legend-dot" style="background:#f59e0b;"></span><span data-i18n="wheelLegendBoost">提能 +2 / 斜切</span></span>
+          </div>
+        </div>
+
+        <div class="sort-and-cols-row">
+          <div class="sort-bar" id="liked-sort-bar">
+            <button class="sort-pill active" data-sort="recent" type="button" data-i18n="sortRecent">时间</button>
+            <button class="sort-pill" data-sort="camelot" type="button">🎹 <span data-i18n="sortKey">调性</span></button>
+            <button class="sort-pill" data-sort="bpm" type="button">⚡ 速度</button>
+            <button class="sort-pill smart" data-sort="smart" type="button">🎧 <span data-i18n="sortSmart">综合排歌</span></button>
+          </div>
+          <div class="col-switcher" id="liked-col-switcher" role="group">
+            <button class="col-btn active" data-cols="1" type="button" data-i18n-title="cols1Title" title="单列显示">1</button>
+            <button class="col-btn" data-cols="2" type="button" data-i18n-title="cols2Title" title="双列显示">2</button>
+            <button class="col-btn" data-cols="3" type="button" data-i18n-title="cols3Title" title="三列显示（大窗口排歌最佳）">3</button>
+          </div>
+        </div>
+
+        <!-- DJ Auto-Mix Crossfade Console -->
+        <div class="automix-bar" id="automix-bar">
+          <div class="automix-top">
+            <button class="automix-play-btn" id="automix-play-btn" type="button">
+              <span id="automix-play-icon">▶</span>
+              <span id="automix-play-label" data-i18n="autoMixPlay">DJ 混音连播</span>
+            </button>
+            <div class="automix-opts">
+              <select class="automix-select" id="automix-xfade-select" title="Crossfade duration">
+                <option value="4">4s</option>
+                <option value="6" selected>6s</option>
+                <option value="8">8s</option>
+                <option value="10">10s</option>
+              </select>
+              <button class="automix-toggle-pill active" id="automix-bass-swap-btn" type="button" data-i18n="autoMixBassSwap" data-i18n-title="autoMixBassSwapTitle" title="DJ 混音台低频交接（Bass Swap EQ）">低音切频</button>
+              <button class="automix-toggle-pill active" id="automix-bpm-sync-btn" type="button" data-i18n="autoMixBpmSync" data-i18n-title="autoMixBpmSyncTitle" title="自动匹配前后曲 BPM">自动对速</button>
+            </div>
+          </div>
+          <div class="automix-deck-panel" id="automix-deck-panel">
+            <div class="automix-decks-row">
+              <div class="automix-deck-box deck-a">
+                <div class="automix-deck-tag"><span>DECK A</span><span id="automix-deck-a-meta"></span></div>
+                <div class="automix-deck-title" id="automix-deck-a-title">—</div>
+              </div>
+              <div class="automix-xfader-col">
+                <div class="automix-xfader-track"><div class="automix-xfader-knob" id="automix-xfader-knob"></div></div>
+                <div class="automix-xfader-pct" id="automix-xfader-pct">A</div>
+              </div>
+              <div class="automix-deck-box deck-b">
+                <div class="automix-deck-tag"><span>DECK B</span><span id="automix-deck-b-meta"></span></div>
+                <div class="automix-deck-title" id="automix-deck-b-title">—</div>
+              </div>
+            </div>
+            <div class="automix-controls-row">
+              <span class="automix-phase-badge" id="automix-phase-badge"></span>
+              <div class="automix-transport">
+                <button class="automix-ctrl-btn" id="automix-prev-btn" type="button" data-i18n-title="autoMixPrevTitle" title="上一首">⏮</button>
+                <button class="automix-ctrl-btn" id="automix-pause-btn" type="button">❚❚</button>
+                <button class="automix-ctrl-btn mix-now" id="automix-mix-now-btn" type="button" data-i18n-title="autoMixMixNowTitle" title="立即试听当前曲 → 下一曲衔接">⚡ <span data-i18n="autoMixMixNow">试听衔接</span></button>
+                <button class="automix-ctrl-btn" id="automix-next-btn" type="button" data-i18n-title="autoMixNextTitle" title="下一首">⏭</button>
+                <button class="automix-ctrl-btn stop-btn" id="automix-stop-btn" type="button" data-i18n-title="autoMixStop" title="停止混音">⏹</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Panel + Feature #2 Local Music Matcher -->
+        <div class="export-panel" id="export-panel">
+          <div class="export-panel-header">
+            <span id="export-summary" data-i18n="exportSummary">导出 DJ 排歌清单</span>
+            <button class="match-chip-btn" id="export-close-btn" type="button" data-i18n-title="collapse" title="收起">×</button>
+          </div>
+
+          <div class="local-lib-box">
+            <div class="local-lib-title">
+              <span>📂 <span data-i18n="localMatchTitle">本机音乐匹配（真·Rekordbox 播放）</span></span>
+              <button class="match-chip-btn" id="clear-local-index-btn" type="button" style="display:none;" data-i18n="clearIndex">清除索引</button>
+            </div>
+            <div class="local-lib-actions">
+              <button class="local-pick-btn" id="pick-local-dir-btn" type="button">📂 <span data-i18n="pickLocalDir">选择本机音乐目录</span></button>
+              <span class="local-match-status" id="local-match-status" data-i18n="localMatchEmpty">未索引本机目录 · 导出 XML 将回退为在线链接</span>
+            </div>
+            <div class="local-path-row">
+              <span class="local-path-label" data-i18n="localRootLabel">本机根目录</span>
+              <input class="local-path-input" id="local-root-path-input" type="text" data-i18n-placeholder="localRootPlaceholder" placeholder="如 /Users/你的名字/Music/DJ 或 D:\Music\DJ" />
+            </div>
+          </div>
+
+          <div class="export-grid">
+            <button class="export-btn" id="export-csv-btn" type="button">📊 <span data-i18n="exportCsv">CSV 表格</span></button>
+            <button class="export-btn" id="export-xml-btn" type="button">🎛 <span data-i18n="exportXml">Rekordbox XML</span></button>
+            <button class="export-btn" id="export-m3u8-btn" type="button">🎵 <span data-i18n="exportM3u8">M3U8 歌单</span></button>
+            <button class="export-btn" id="export-txt-btn" type="button">📋 <span data-i18n="exportTxt">复制清单</span></button>
+          </div>
+        </div>
+
+        <div class="match-banner" id="match-banner"></div>
+        <div class="liked-list" id="liked-list"></div>
+      </div>
+
+      <!-- Panel 2: Feature #3 Full-Page Tracklist Batch Scanner -->
+      <div class="panel" id="panel-scanner">
+        <div class="scanner-actions">
+          <button class="scanner-primary-btn" id="scan-page-btn" type="button">🔍 <span data-i18n="scanPageBtn">扫描当前网页歌单</span></button>
+          <button class="scanner-secondary-btn" id="paste-toggle-btn" type="button">📝 <span data-i18n="pasteTextBtn">粘贴文本解析</span></button>
+          <div class="col-switcher" id="scanner-col-switcher" role="group">
+            <button class="col-btn active" data-cols="1" type="button" data-i18n-title="cols1Title" title="单列显示">1</button>
+            <button class="col-btn" data-cols="2" type="button" data-i18n-title="cols2Title" title="双列显示">2</button>
+            <button class="col-btn" data-cols="3" type="button" data-i18n-title="cols3Title" title="三列显示（大窗口排歌最佳）">3</button>
+          </div>
+        </div>
+
+        <div class="scanner-paste-box" id="scanner-paste-box">
+          <textarea class="scanner-textarea" id="scanner-paste-input" data-i18n-placeholder="pastePlaceholder" placeholder="粘贴 YouTube 简介、评论区、Reddit 或 Bandcamp 曲目列表，例如：&#10;00:00 Fred again.. - Delilah (pull me out of this)&#10;04:15 Bicep - Glue&#10;A1. Mall Grab - Liverpool Street In The Rain"></textarea>
+          <div class="scanner-paste-hint" id="scanner-paste-hint"></div>
+          <div class="scanner-paste-footer">
+            <button class="match-chip-btn" id="scanner-repaste-btn" type="button">📋 重新粘贴</button>
+            <div class="scanner-paste-footer-right">
+              <button class="match-chip-btn" id="scanner-paste-close" type="button" data-i18n="collapse">收起</button>
+              <button class="scanner-batch-btn" id="scanner-parse-btn" type="button">✨ <span data-i18n="parseTextBtn">解析文本</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scanner-status-bar" id="scanner-status-bar">
+          <span id="scanner-status-text" data-i18n="scannerReady">准备就绪</span>
+          <div class="toolbar-actions">
+            <button class="scanner-batch-btn" id="batch-resolve-btn" type="button">⚡ <span data-i18n="batchMatchBtn">批量匹配试听 + BPM/调性</span></button>
+            <button class="text-btn" id="scanner-clear-btn" type="button" data-i18n="clearBtn">清空</button>
+          </div>
+        </div>
+
+        <div class="scanner-list" id="scanner-list"></div>
+      </div>
+
+      <!-- Panel 3: Local Audio File Transposer & WAV Exporter -->
+      <div class="panel" id="panel-transposer">
+        <div id="transposer-mount"></div>
+      </div>
+
+      <!-- Panel 4: Settings + Feature #6 Customizable DJ Platforms -->
+      <div class="panel" id="panel-settings">
+        <div class="setting-list">
+          <div class="setting-item">
+            <span data-i18n="languagePref">界面语言 / Language</span>
+            <select id="opt-language">
+              <option value="zh">简体中文</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <label class="setting-item">
+            <span data-i18n="showFloatingTrigger">划词时显示悬浮试听按钮</span>
+            <input type="checkbox" id="opt-trigger" />
+          </label>
+          <label class="setting-item">
+            <span data-i18n="autoPlay">打开卡片自动播放第一首</span>
+            <input type="checkbox" id="opt-autoplay" />
+          </label>
+          <div class="setting-item">
+            <span data-i18n="regionPref">曲库区域偏好</span>
+            <select id="opt-region">
+              <option value="auto" data-i18n="regionAuto">自动识别中/日/英</option>
+              <option value="CN" data-i18n="regionCn">中国区 (CN)</option>
+              <option value="US" data-i18n="regionUs">美区 (US)</option>
+              <option value="JP" data-i18n="regionJp">日区 (JP)</option>
+            </select>
+          </div>
+
+          <div class="platform-settings-box">
+            <div class="token-header">
+              <span data-i18n="enabledPlatformsTitle">显示平台按钮（DJ 常用买歌 / 试听平台）</span>
+            </div>
+            <div class="platform-grid" id="platform-settings-grid"></div>
+            <div class="token-hint" id="platform-settings-hint" data-i18n="enabledPlatformsHint">勾选要在试听卡片、歌单库与导出中显示的平台（至少保留 1 个）</div>
+          </div>
+
+          <div class="setting-item">
+            <span data-i18n="recEngine">听音识曲引擎</span>
+            <select id="opt-rec-engine">
+              <option value="acrcloud">ACRCloud</option>
+              <option value="audd">AudD</option>
+            </select>
+          </div>
+          <div class="token-box" id="acrcloud-box">
+            <div class="token-header">
+              <span data-i18n="acrConfigTitle">ACRCloud 识曲配置</span>
+              <a class="token-link" id="acr-link" href="#" data-i18n="openConsole">打开控制台 ↗</a>
+            </div>
+            <input class="token-input" id="opt-acr-host" type="text" placeholder="Host, e.g. identify-ap-southeast-1.acrcloud.com" />
+            <input class="token-input" id="opt-acr-key" type="text" placeholder="Access Key" />
+            <input class="token-input" id="opt-acr-secret" type="password" placeholder="Access Secret" />
+            <div class="token-hint" id="acr-status">请在 console.acrcloud.com 创建 Audio Recognition 项目并填入以上 3 项</div>
+          </div>
+          <div class="token-box" id="audd-box" style="display:none;">
+            <div class="token-header">
+              <span data-i18n="auddTokenTitle">AudD API Token</span>
+              <a class="token-link" id="audd-link" href="#" data-i18n="getToken">获取 Token ↗</a>
+            </div>
+            <input class="token-input" id="opt-audd-token" type="password" placeholder="AudD API Token" />
+            <div class="token-hint" id="token-status">当前使用默认 test 试用通道</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
+  <script src="i18n.js"></script>
+  <script src="waveform-ui.js"></script>
+  <script src="dj-platforms.js"></script>
+  <script src="dj-harmony.js"></script>
+  <script src="crate-store.js"></script>
+  <script src="camelot-wheel.js"></script>
+  <script src="local-library.js"></script>
+  <script src="tracklist-scanner.js"></script>
+  <script src="audio-analyzer.js"></script>
+  <script src="pitch-shifter.js"></script>
+  <script src="audio-transposer-ui.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
